@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Preparing Your Feast</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .order-body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #0f0f0f;
+            margin: 0;
+            text-align: center;
+        }
+        .chef-box {
+            background: #1a1a1a;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.2);
+            border: 1px solid #333;
+        }
+        .loader-circle {
+            border: 5px solid #333;
+            border-top: 5px solid #ffcc00;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="order-body dark-theme">
+    <div class="chef-box">
+        <div style="font-size: 80px;">👨‍🍳</div>
+        <h1 style="color: #ffcc00; font-size: 2.5rem;">Deliciousness is being prepared!</h1>
+        <p style="font-size: 1.2rem; color: #bbb;">Our Master Chef is working magic on your meal.</p>
+        
+        <div class="loader-circle"></div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+        
+        <p style="color: #ffcc00; font-weight: bold; margin-top: 15px;">Estimated time: 15-20 Mins</p>
+        <br>
+        <button class="back-btn" onclick="location.href='index.html'">Cancel & Go Back</button>
+    </div>
+</body>
+</html>

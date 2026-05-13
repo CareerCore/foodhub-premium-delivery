@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FoodHub Online By Shafay | Premium Delivery</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+
+<div class="top-bar">
+    <div class="top-bar-content">
+        <div class="top-left">
+            <span>Become a Partner</span>
+            <span>FoodHub for Business</span>
+        </div>
+        <div class="top-right">
+            <button id="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i> Theme</button>
+        </div>
+    </div>
+</div>
+
+<nav class="main-nav">
+    <div class="nav-container">
+        <div class="nav-left">
+            <h2 class="logo" onclick="location.href='index.html'">🍔 FoodHub <span>by Shafay</span></h2>
+        </div>
+
+        <div class="nav-center">
+            <div class="location-picker">
+                <i class="fas fa-map-marker-alt"></i>
+                <select class="city-select">
+                    <option>Lahore, Pakistan</option>
+                    <option>Karachi, Pakistan</option>
+                    <option>Islamabad, Pakistan</option>
+                </select>
+            </div>
+        </div>
+
+       <div class="nav-right">
+        
+    <button class="login-btn-outline" onclick="location.href='login.html'">Log in</button>
+    <button class="signup-btn-solid" onclick="location.href='signup.html'">Sign up for free delivery</button>
+    
+    <span id="userDisplayName" style="display:none; font-weight:bold; color:var(--primary); margin-right:10px;"></span>
+    <button id="logoutBtn" style="display:none; background:none; border:1px solid #ff4d4d; color:#ff4d4d; padding:5px 12px; border-radius:5px; cursor:pointer;" onclick="handleLogout()">Logout</button>
+    <div class="cart-icon-nav">
+        <i class="fas fa-shopping-bag"></i>
+    </div>
+</div>
+</nav>
+
+<div class="slider-container">
+    <div class="slider">
+        <div class="slide">🔥 Flash Sale: 50% OFF on Top Rated Restaurants! <span id="timer">10:00</span></div>
+    </div>
+</div>
+
+<div class="banner">
+    <div class="banner-content">
+        <h1>Sign Up Now & Get Free Delivery 🎁</h1>
+        <p>Exclusive discounts on your favorite meals in your city</p>
+        <button class="order-btn">Order Now</button>
+    </div>
+</div>
+
+<div class="main-layout">
+
+    <aside class="sidebar">
+        <h3><i class="fas fa-filter"></i> Filters</h3>
+        <div class="filter-group">
+            <h4>Cuisine Type</h4>
+            <label><input type="checkbox" class="filter-check" value="fast" onchange="applyFilters()"> Fast Food</label>
+            <label><input type="checkbox" class="filter-check" value="chinese" onchange="applyFilters()"> Chinese</label>
+            <label><input type="checkbox" class="filter-check" value="bbq" onchange="applyFilters()"> BBQ</label>
+            <label><input type="checkbox" class="filter-check" value="desi" onchange="applyFilters()"> Desi / Pakistani</label>
+        </div>
+        <div class="filter-group">
+            <h4>Rating</h4>
+            <label><input type="radio" name="rat" onclick="applyFilters()"> 4.5+ Stars</label>
+        </div>
+    </aside>
+
+    <div class="content-area">
+        <h2 class="section-title">Popular Restaurants</h2>
+        <div class="restaurants" id="restaurant-list">
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    window.onload = () => { 
+        displayRestaurants(); 
+        startTimer();
+       
+        const savedUser = localStorage.getItem('username');
+        if (savedUser) {
+            document.getElementById('userDisplayName').innerText = "Hi, " + savedUser;
+            document.getElementById('userDisplayName').style.display = 'inline';
+            document.getElementById('logoutBtn').style.display = 'inline-block';
+            document.querySelector('.login-btn-outline').style.display = 'none';
+            document.querySelector('.signup-btn-solid').style.display = 'none';
+        }
+    }
+</script>
+
+<footer class="main-footer">
+    <div class="footer-top">
+        <div class="footer-col brand-info">
+            <p>© 2026 FoodHub Online</p>
+        </div>
+        
+        <div class="footer-col">
+            <a href="#">Press</a>
+            <a href="#">FoodHub Terms and Conditions</a>
+            <a href="#">Security</a>
+            <a href="#">Careers</a>
+            <a href="#">Cashback Terms and Conditions</a>
+            <a href="#">Partner with Us</a>
+            <a href="#">Areas delivered in Karachi</a>
+        </div>
+
+        <div class="footer-col">
+            <a href="#">Help Center</a>
+            <a href="#">Terms and Conditions</a>
+            <a href="#">Download FoodHub Apps</a>
+            <a href="#">Suggest a Restaurant</a>
+            <a href="#">All cuisines</a>
+            <a href="#">All cities</a>
+            <a href="#">Areas delivered in Lahore</a>
+        </div>
+
+        <div class="footer-col">
+            <a href="#">Refunds with FoodHub Pay</a>
+            <a href="#">Privacy policy</a>
+            <a href="#">Human rights policy</a>
+            <a href="#">Corporate Customer</a>
+            <a href="#">FoodHub Magazine</a>
+            <a href="#">Become an Affiliate</a>
+            <a href="#">Areas delivered in Islamabad</a>
+        </div>
+    </div>
+
+    <hr class="footer-divider">
+
+    <div class="footer-bottom">
+        <div class="footer-logo-section">
+            <span class="logo-text">🍔 FoodHub by Shafay</span>
+            <span class="divider">|</span>
+            <span class="delivery-hero">Delivery Hero</span>
+        </div>
+        <div class="social-icons">
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-facebook"></i>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

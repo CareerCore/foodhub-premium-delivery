@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Restaurant Menu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="navbar">
+        <h2 onclick="location.href='index.html'" style="cursor:pointer">🍔 FoodHub Online</h2>
+        <button class="back-btn" onclick="location.href='index.html'">Back to Home</button>
+    </div>
+
+    <div class="res-header-banner" id="resBanner">
+        <h1 id="resName">RESTAURANT NAME</h1>
+        <p>⭐ 4.8 | High Rated Food</p>
+    </div>
+
+    <div class="menu-section">
+        <div class="menu-wrapper" style="display: flex; gap: 20px; padding: 20px; max-width: 1200px; margin: auto; align-items: flex-start;">
+            
+            <div style="flex: 2;">
+                <h2 class="menu-title">Our Menu</h2>
+                <div id="menuItems" class="menu-grid">
+                </div>
+            </div>
+
+            <div class="cart-sidebar">
+                <div class="delivery-toggle">
+                    <button class="toggle-btn active">Delivery</button>
+                    <button class="toggle-btn">Pick-up</button>
+                </div>
+                
+                <div id="cart-items-list">
+                    <p id="empty-cart-msg" style="text-align: center; color: #777; margin: 20px 0;">Empty Cart 🛍️</p>
+                </div>
+                
+                <hr style="border: 0.5px solid #333; margin: 15px 0;">
+                
+                <div style="display: flex; justify-content: space-between; font-weight: bold;">
+                    <span>Total (incl. tax)</span>
+                    <span id="sidebar-total">Rs. 0</span>
+                </div>
+                
+                <button class="review-btn" onclick="openCheckout()">Review payment and address</button>
+            </div>
+        </div>
+
+        <div id="checkoutModal" class="modal">
+            <div class="modal-content">
+                <h2 style="color: var(--primary);">Checkout</h2>
+                <div id="order-summary"></div>
+                
+                <div class="payment-options">
+                    <h4>How you want to pay?</h4>
+                    <label><input type="radio" name="pay" checked> Cash on Delivery</label><br>
+                    <label><input type="radio" name="pay"> Online Payment</label>
+                </div>
+                
+                <div class="address-section">
+                    <h4>Delivery Address</h4>
+                    <input type="text" placeholder="Enter your full address" id="userAddress" style="width: 100%; padding: 10px; background:#333; border:none; color:white; border-radius: 5px;">
+                </div>
+                
+                <button class="review-btn" style="background: #28a745;" onclick="confirmFinalOrder()">Place Order & Proceed</button>
+                <button onclick="closeCheckout()" style="background:none; border:none; color:grey; width:100%; margin-top:10px; cursor:pointer;">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Reviews Button -->
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="view-reviews-btn" onclick="toggleReviews()">
+                <i class="fas fa-comments"></i> View User Reviews
+            </button>
+        </div>
+
+        <!-- Hidden Review Section -->
+        <div id="reviewSection" style="display: none; max-width: 800px; margin: 30px auto; padding: 20px;">
+            <h3 style="color: #ffcc00; text-align: center;">What People Say</h3>
+            <div id="reviewsList" class="reviews-container"></div>
+        </div>
+    </div>
+
+    <div id="toast">Item Added to Cart! 🛒</div>
+
+    <script src="script.js"></script>
+    <script>window.onload = () => { loadMenuPage(); }</script>
+</body>
+</html>
+
